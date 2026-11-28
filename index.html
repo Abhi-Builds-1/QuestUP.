@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuestUp | Level Up Your Real Life</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- AUTHENTICATION -->
+
+<div id="authScreen" class="auth-screen">
+
+    <div class="auth-card">
+
+        <h1>✨ QuestUp</h1>
+
+        <p>Level up your real life.</p>
+
+        <div id="loginForm">
+
+            <h2>Welcome Adventurer!</h2>
+
+            <input id="loginEmail" type="email"
+                placeholder="Email address">
+
+            <input id="loginPassword" type="password"
+                placeholder="Password">
+
+            <button onclick="login()">Login</button>
+
+            <p>New here?
+                <span onclick="showRegister()">Create account</span>
+            </p>
+
+        </div>
+
+        <div id="registerForm" class="hidden">
+
+            <h2>Create Your Character</h2>
+
+            <input id="regUsername"
+                placeholder="Username">
+
+            <input id="regEmail" type="email"
+                placeholder="Email address">
+
+            <input id="regPassword" type="password"
+                placeholder="Password (8 characters minimum)">
+
+            <button onclick="register()">Create Account</button>
+
+            <p>Already registered?
+                <span onclick="showLogin()">Login</span>
+            </p>
+
+        </div>
+
+        <p id="authMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN APPLICATION -->
+
+<div id="appScreen" class="app hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">✨ QuestUp</h2>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <button class="nav-btn active"
+            onclick="navigate('dashboard', this)">
+            🏠 Dashboard
+        </button>
+
+        <button class="nav-btn"
+            onclick="navigate('quests', this)">
+            ⚔️ My Quests
+        </button>
+
+        <button class="nav-btn"
+            onclick="navigate('character', this)">
+            🧙 Character
+        </button>
+
+        <button class="nav-btn"
+            onclick="navigate('achievements', this)">
+            ⭐ Achievements
+        </button>
+
+        <button class="nav-btn"
+            onclick="navigate('leaderboard', this)">
+            🏆 Leaderboard
+        </button>
+
+        <div class="sidebar-bottom">
+            <p>🌱 Small steps. Big story.</p>
+            <small>Your real-life progress is your real reward.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <small>YOUR ADVENTURE CONTINUES</small>
+                <h2 id="greeting">Good morning, Adventurer ✨</h2>
+            </div>
+
+            <div class="top-stats">
+                🔥 <span id="topStreak">0</span>
+                <span>day streak</span>
+
+                🪙 <span id="topCoins">0</span>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page">
+
+            <div class="hero">
+
+                <div>
+
+                    <small>✦ YOUR DAILY ADVENTURE</small>
+
+                    <h1>Become the hero<br>
+                        of your own story.</h1>
+
+                    <p>
+                        Every real-world action moves your
+                        character forward.
+                    </p>
+
+                    <button onclick="navigate('quests')">
+                        Explore today's quests →
+                    </button>
+
+                </div>
+
+                <div class="wizard">
+                    🧙‍♂️
+                    <p>LEVEL UP YOUR REAL LIFE</p>
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>⚡</span>
+                    <small>Total XP</small>
+                    <h2 id="totalXP">0</h2>
+                    <p>Keep earning experience</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>🪙</span>
+                    <small>Coins earned</small>
+                    <h2 id="totalCoins">0</h2>
+                    <p>Unlock future cosmetics</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>✅</span>
+                    <small>Quests completed</small>
+                    <h2 id="completedCount">0</h2>
+                    <p>Actions you made happen</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>🔥</span>
+                    <small>Current streak</small>
+                    <h2 id="streak">0 days</h2>
+                    <p>Consistency over perfection</p>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <h2>Today's quests</h2>
+                <button onclick="navigate('quests')">
+                    See all quests →
+                </button>
+            </div>
+
+            <div id="dashboardQuests" class="quest-grid"></div>
+
+
+            <div class="bottom-grid">
+
+                <div class="panel">
+
+                    <h3>🧙 Your Journey</h3>
+
+                    <h2 id="levelName">Novice Explorer</h2>
+
+                    <p id="levelText">Level 1</p>
+
+                    <div class="progress-bar">
+                        <div id="xpProgress"></div>
+                    </div>
+
+                    <small id="xpText">0 / 100 XP</small>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>⏱ Focus Mode</h3>
+
+                    <p>Give one task your full attention.</p>
+
+                    <div id="timer">25:00</div>
+
+                    <button onclick="startTimer()" id="timerButton">
+                        Start Focus
+                    </button>
+
+                    <button class="secondary"
+                        onclick="resetTimer()">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUESTS -->
+
+        <section id="quests" class="page hidden">
+
+            <div class="section-heading">
+                <div>
+                    <small>YOUR MISSION BOARD</small>
+                    <h1>My Quests ⚔️</h1>
+                </div>
+
+                <button onclick="openQuestForm()">
+                    + Create Quest
+                </button>
+            </div>
+
+
+            <div id="questForm" class="panel hidden">
+
+                <h3>Create a New Quest</h3>
+
+                <input id="questTitle"
+                    placeholder="Quest title">
+
+                <select id="questCategory">
+
+                    <option value="Study">📚 Study</option>
+                    <option value="Fitness">💪 Fitness</option>
+                    <option value="Reading">📖 Reading</option>
+                    <option value="Coding">💻 Coding</option>
+                    <option value="Personal">🌱 Personal Growth</option>
+
+                </select>
+
+                <input id="questDescription"
+                    placeholder="Description (optional)">
+
+                <button onclick="createQuest()">
+                    Add Quest
+                </button>
+
+            </div>
+
+
+            <div id="allQuests" class="quest-grid"></div>
+
+        </section>
+
+
+        <!-- CHARACTER -->
+
+        <section id="character" class="page hidden">
+
+            <h1>Your Character 🧙</h1>
+
+            <div class="character-card panel">
+
+                <div class="avatar">🧙‍♂️</div>
+
+                <h2 id="characterName">Adventurer</h2>
+
+                <h3 id="characterLevel">Level 1</h3>
+
+                <p id="characterXP">0 XP</p>
+
+                <p id="characterCoins">🪙 0 Coins</p>
+
+            </div>
+
+
+            <div class="panel developer-card">
+
+                <h3>Project Information</h3>
+
+                <p><strong>Developed by:</strong> Abhinandan</p>
+
+                <p><strong>Branch:</strong> CSE</p>
+
+                <p><strong>Section:</strong> SEC-2 (1003)</p>
+
+                <p><strong>Project:</strong> QuestUp</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACHIEVEMENTS -->
+
+        <section id="achievements" class="page hidden">
+
+            <h1>Achievements ⭐</h1>
+
+            <p>Every achievement tells a story.</p>
+
+            <div id="badges" class="quest-grid"></div>
+
+        </section>
+
+
+        <!-- LEADERBOARD -->
+
+        <section id="leaderboard" class="page hidden">
+
+            <h1>Leaderboard 🏆</h1>
+
+            <p>See how adventurers are progressing.</p>
+
+            <div class="panel">
+
+                <div id="leaderboardList"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
